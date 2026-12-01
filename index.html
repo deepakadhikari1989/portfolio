@@ -142,8 +142,8 @@
                     <div class="hero-actions scroll-reveal-fade">
                         <a href="#projects" class="btn-primary"><i class="fa-solid fa-briefcase"></i> View Featured
                             Work</a>
-                        <a href="Deepak Adhikari-2026.pdf" download class="btn-secondary"><i
-                                class="fa-solid fa-file-arrow-down"></i> Download Resume</a>
+                        <a href="#" id="resume-download-btn" class="btn-secondary" role="button"
+                            aria-haspopup="dialog"><i class="fa-solid fa-lock"></i> Download Resume</a>
                         <a href="#contact" class="btn-secondary"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
                     </div>
 
@@ -1423,6 +1423,31 @@
                 <span class="cert-modal-title" id="cert-modal-title">Verified Credential</span>
                 <span class="badge-tag"><i class="fa-solid fa-certificate"></i> Verified Credential</span>
             </div>
+        </div>
+    </div>
+
+    <!-- Protected Resume Download Modal -->
+    <div class="cert-modal resume-modal" id="resume-modal" role="dialog" aria-modal="true"
+        aria-labelledby="resume-modal-title">
+        <div class="cert-modal-content resume-modal-content">
+            <button class="cert-modal-close" id="resume-modal-close" aria-label="Close dialog">&times;</button>
+            <div class="resume-modal-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <h3 id="resume-modal-title">Protected Resume</h3>
+            <p class="resume-modal-text">My resume is password-protected. Enter the password to download it.
+                The same password opens the PDF.</p>
+            <form id="resume-form" class="resume-form" autocomplete="off" novalidate>
+                <label for="resume-password" class="sr-only">Resume password</label>
+                <div class="resume-input-wrap">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" id="resume-password" placeholder="Enter password" required>
+                </div>
+                <p class="resume-error" id="resume-error" role="alert"></p>
+                <button type="submit" class="btn-primary resume-submit"><i class="fa-solid fa-file-arrow-down"></i>
+                    Download Resume</button>
+            </form>
+            <p class="resume-request">Don't have the password?
+                <a href="mailto:deepuadhikari12@gmail.com?subject=Resume%20Password%20Request&amp;body=Hi%20Deepak%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20request%20the%20password%20for%20your%20resume.%0A%0AName%3A%0ACompany%3A%0ARole%3A%0A">Request
+                    it by email</a></p>
         </div>
     </div>
 

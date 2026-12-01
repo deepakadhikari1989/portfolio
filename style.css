@@ -2517,3 +2517,112 @@ button, input, textarea {
     font-weight: 600;
 }
 
+/* ==========================================
+   Protected Resume Download Modal
+   ========================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.resume-modal-content {
+    max-width: 440px;
+    padding: 40px 32px 28px;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.92);
+}
+
+.resume-modal-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: var(--text-primary);
+    background: var(--primary-gradient);
+    box-shadow: 0 0 24px var(--purple-glow);
+}
+
+.resume-modal-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.resume-modal-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.resume-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resume-input-wrap {
+    position: relative;
+}
+
+.resume-input-wrap i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+}
+
+.resume-input-wrap input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border-glass-hover);
+    background: rgba(3, 7, 18, 0.6);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.resume-input-wrap input:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+.resume-error {
+    min-height: 1.2em;
+    margin: 0;
+    color: #F87171;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.resume-submit {
+    width: 100%;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+}
+
+.resume-request {
+    margin-top: 20px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.resume-request a {
+    color: var(--accent-cyan);
+    font-weight: 600;
+}

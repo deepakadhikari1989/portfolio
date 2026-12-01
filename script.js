@@ -654,4 +654,62 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ==========================================
+    // 14. Protected Resume Download
+    // The PDF itself is AES-256 encrypted with the same password,
+    // so this gate is a convenience layer, not the only protection.
+    // ==========================================
+    const resumeBtn = document.getElementById('resume-download-btn');
+    const resumeModal = document.getElementById('resume-modal');
+    const resumeForm = document.getElementById('resume-form');
+    const resumeInput = document.getElementById('resume-password');
+    const resumeError = document.getElementById('resume-error');
+    const resumeClose = document.getElementById('resume-modal-close');
+    const RESUME_HASH = 'f3a2e8bc5ccf04dd288306c02b53eaf2f6e4d5fa34eb114531a8a1ffcc4aecfa';
+    const RESUME_FILE = 'assets/docs/DA-Resume-2026-secure.pdf';
+
+    if (resumeBtn && resumeModal && resumeForm) {
+        const openResume = () => {
+            resumeError.textContent = '';
+            resumeInput.value = '';
+            resumeModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => resumeInput.focus(), 100);
+        };
+        const closeResume = () => {
+            resumeModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            resumeBtn.focus();
+        };
+        const sha256 = async (text) => {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        };
+
+        resumeBtn.addEventListener('click', (e) => { e.preventDefault(); openResume(); });
+        resumeClose.addEventListener('click', (e) => { e.preventDefault(); closeResume(); });
+        resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) closeResume(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && resumeModal.classList.contains('active')) closeResume();
+        });
+
+        resumeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pwd = resumeInput.value.trim();
+            if (!pwd) { resumeError.textContent = 'Please enter the password.'; return; }
+            if (await sha256(pwd) !== RESUME_HASH) {
+                resumeError.textContent = 'Incorrect password. Please request it by email.';
+                resumeInput.select();
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = RESUME_FILE;
+            link.download = 'Deepak-Adhikari-Resume-2026.pdf';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            closeResume();
+        });
+    }
+
 });
